@@ -1,0 +1,31 @@
+# fly.toml app configuration file for WordPress
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = "your-wordpress-app"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  # Database credentials should be set via fly secrets
+  WORDPRESS_DB_NAME = "wordpress"
+  # WORDPRESS_DB_HOST will be set via secrets (use db app internal hostname)
+  # WORDPRESS_DB_USER will be set via secrets
+  # WORDPRESS_DB_PASSWORD will be set via secrets
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
+

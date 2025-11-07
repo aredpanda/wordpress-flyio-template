@@ -1,0 +1,41 @@
+# Example GitHub Actions workflow (optional)
+# 
+# IMPORTANT: This file has a .example extension and will NOT run automatically.
+# To enable this workflow:
+#   1. Rename this file from example.yml.example to example.yml
+#   2. Add required secrets to your GitHub repository
+#   3. Customize triggers and steps as needed
+#
+# This workflow is disabled in the template to prevent unnecessary runs.
+
+name: Deploy to Fly.io
+
+# DISABLED: This workflow only runs on manual trigger when enabled
+# Uncomment and customize the triggers below after renaming to .yml
+on:
+  # push:
+  #   branches: [ main, master ]
+  workflow_dispatch:  # Manual trigger only - safe for template
+
+jobs:
+  deploy:
+    name: Deploy apps to Fly.io
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      
+      - name: Deploy WordPress app
+        run: |
+          cd web
+          flyctl deploy --app ${{ secrets.FLY_WEB_APP }} --remote-only
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      
+      - name: Deploy Database app
+        run: |
+          cd db
+          flyctl deploy --app ${{ secrets.FLY_DB_APP }} --remote-only
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
